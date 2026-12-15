@@ -32,6 +32,11 @@ jobs:
           echo "$RUNNER_TEMP/hugo-bin" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/hugo-bin/hugo" version
 
+      - name: Install Dart Sass
+        run: |
+          npm install -g sass
+          sass --version
+
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
@@ -43,6 +48,8 @@ jobs:
         run: |
           set -x
           "$RUNNER_TEMP/hugo-bin/hugo" version
+          which sass
+          sass --version
           cd blog
           "$RUNNER_TEMP/hugo-bin/hugo" \
             --minify \
