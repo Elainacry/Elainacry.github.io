@@ -21,11 +21,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: "0.172.3"
-          extended: true
+      - name: Install Hugo Extended
+        run: |
+          wget -q -O "$RUNNER_TEMP/hugo.deb" "https://github.com/gohugoio/hugo/releases/download/v0.172.3/hugo_extended_0.172.3_linux-amd64.deb"
+          sudo dpkg -i "$RUNNER_TEMP/hugo.deb"
+          hugo version
 
       - name: Setup Pages
         id: pages
@@ -36,8 +36,9 @@ jobs:
           HUGO_ENVIRONMENT: production
           HUGO_ENV: production
         run: |
+          set -x
+          cd blog
           hugo \
-            --source blog \
             --minify \
             --baseURL "${{ steps.pages.outputs.base_url }}/" \
             --destination "$GITHUB_WORKSPACE/public"
