@@ -40,7 +40,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/dart-sass-bin"
           tar -xzf "$RUNNER_TEMP/dart-sass.tar.gz" -C "$RUNNER_TEMP/dart-sass-bin"
           echo "$RUNNER_TEMP/dart-sass-bin/dart-sass" >> "$GITHUB_PATH"
-          sass --version
+          "$RUNNER_TEMP/dart-sass-bin/dart-sass/sass" --version
 
       - name: Setup Pages
         id: pages
