@@ -1,4 +1,4 @@
-name: Deploy Homepage + Blog
+name: Deploy Site
 
 on:
   push:
@@ -21,22 +21,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: "3.2"
-
-      - name: Install Jekyll
-        run: gem install jekyll minima jekyll-feed jekyll-seo-tag jekyll-sitemap --no-document
-
-      - name: Build homepage with Jekyll
-        run: |
-          printf 'exclude:\n  - blog\n  - .github\n  - public\n  - README.md\n' > _config_actions.yml
-          jekyll build \
-            --source "$GITHUB_WORKSPACE" \
-            --destination "$GITHUB_WORKSPACE/public" \
-            --config "_config.yml,_config_actions.yml"
-
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
@@ -47,7 +31,7 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
-      - name: Build blog under /blog/
+      - name: Build Hugo site
         env:
           HUGO_ENVIRONMENT: production
           HUGO_ENV: production
@@ -55,8 +39,16 @@ jobs:
           hugo \
             --source blog \
             --minify \
-            --baseURL "${{ steps.pages.outputs.base_url }}/blog/" \
-            --destination "$GITHUB_WORKSPACE/public/blog"
+            --baseURL "${{ steps.pages.outputs.base_url }}/" \
+            --destination "$GITHUB_WORKSPACE/public"
+
+      - name: Keep legacy static pages (if any)
+        run: |
+          for item in Tips.html WriteUp; do
+            if [ -e "$item" ]; then
+              cp -r "$item" public/
+            fi
+          done
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
