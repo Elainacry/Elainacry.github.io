@@ -1,4 +1,4 @@
-name: Deploy Blog to /blog/
+name: Deploy Homepage + Blog
 
 on:
   push:
@@ -14,23 +14,34 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 
-defaults:
-  run:
-    shell: bash
-
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      HUGO_VERSION: 0.172.3
     steps:
-      - name: Install Hugo CLI
-        run: |
-          wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \
-          && sudo dpkg -i ${{ runner.temp }}/hugo.deb
-
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+
+      - name: Install Jekyll
+        run: gem install jekyll minima jekyll-feed jekyll-seo-tag jekyll-sitemap --no-document
+
+      - name: Build homepage with Jekyll
+        run: |
+          printf 'exclude:\n  - blog\n  - .github\n  - public\n  - README.md\n' > _config_actions.yml
+          jekyll build \
+            --source "$GITHUB_WORKSPACE" \
+            --destination "$GITHUB_WORKSPACE/public" \
+            --config "_config.yml,_config_actions.yml"
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.172.3"
+          extended: true
 
       - name: Setup Pages
         id: pages
@@ -46,16 +57,6 @@ jobs:
             --minify \
             --baseURL "${{ steps.pages.outputs.base_url }}/blog/" \
             --destination "$GITHUB_WORKSPACE/public/blog"
-
-      - name: Include root homepage files (if any)
-        run: |
-          set -e
-          for item in *; do
-            case "$item" in
-              blog|.github|.git|public|README.md) continue ;;
-            esac
-            cp -r "$item" public/ || true
-          done
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
