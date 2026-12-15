@@ -1,0 +1,14 @@
+baseURL = "https://elainacry.github.io/blog/"
+locale = "zh-cn"
+title = "0xSec"
+theme = "hugo-theme-stack"
+defaultContentLanguage = "zh"
+# 中文内容需要开启，保证 .Summary / .WordCount 正常
+hasCJKLanguage = true
+
+[pagination]
+    pagerSize = 5
+
+[permalinks]
+    post = "/p/:slug/"
+    page = "/:slug/"

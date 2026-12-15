@@ -1,0 +1,31 @@
+{{/* 幽灵加载动画淡出 */}}
+<script>
+    (function () {
+        function hideLoading() {
+            var loading = document.querySelector(".loading");
+            if (!loading) return;
+            setTimeout(function () {
+                loading.style.opacity = "0";
+                setTimeout(function () {
+                    loading.style.display = "none";
+                }, 500);
+            }, 500);
+        }
+
+        if (document.readyState === "complete" || document.readyState === "interactive") {
+            hideLoading();
+        } else {
+            document.addEventListener("DOMContentLoaded", hideLoading);
+        }
+    })();
+</script>
+
+{{/* 站点根路径（兼容 GitHub Pages 项目仓库的子路径） */}}
+<script>
+    window.SITE_BASE = "{{ "" | relURL }}";
+</script>
+
+{{/* 依赖库 */}}
+<script src="https://npm.elemecdn.com/nprogress@0.2.0/nprogress.js"></script>
+<script src='{{ "background/sakura.js" | relURL }}' defer></script>
+<script src='{{ "js/custom.js" | relURL }}'></script>

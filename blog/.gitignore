@@ -1,0 +1,16 @@
+# Hugo 构建产物
+public/
+resources/
+.hugo_build.lock
+
+# 本地工具
+.tools/
+
+# IDE 工具目录
+.codeartsdoer/
+.security/
+
+# 临时脚本
+_tmp_*.py
+# 参考站源码快照（仅用于对照，不参与构建）
+Expl0rer.Ct-s-Blog-main/

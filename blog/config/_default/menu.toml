@@ -1,0 +1,73 @@
+# ===== 社交图标（左上角）=====
+[[social]]
+    identifier = "github"
+    name = "GitHub"
+    url = "https://github.com/yourname"
+    [social.params]
+        icon = "brand-github"
+        newTab = true
+
+[[social]]
+    identifier = "bilibili"
+    name = "Bilibili"
+    url = "https://space.bilibili.com/your-uid"
+    [social.params]
+        icon = "brand-bilibili"
+        newTab = true
+
+[[social]]
+    identifier = "rss"
+    name = "RSS"
+    url = "/index.xml"
+    [social.params]
+        icon = "rss"
+        newTab = true
+
+# ===== 主菜单 =====
+[[main]]
+    identifier = "home"
+    name = "主页 | Home"
+    url = "/"
+    weight = 1
+    [main.params]
+        icon = "home"
+
+[[main]]
+    identifier = "about"
+    name = "关于 | About"
+    url = "/about/"
+    weight = 2
+    [main.params]
+        icon = "user"
+
+[[main]]
+    identifier = "archives"
+    name = "归档 | Archives"
+    url = "/archives/"
+    weight = 3
+    [main.params]
+        icon = "archives"
+
+[[main]]
+    identifier = "search"
+    name = "搜索 | Search"
+    url = "/search/"
+    weight = 4
+    [main.params]
+        icon = "search"
+
+[[main]]
+    identifier = "links"
+    name = "技术链接 | Links"
+    url = "/links/"
+    weight = 5
+    [main.params]
+        icon = "link"
+
+[[main]]
+    identifier = "friends"
+    name = "友情链接 | Friends Links"
+    url = "/friends/"
+    weight = 6
+    [main.params]
+        icon = "link"

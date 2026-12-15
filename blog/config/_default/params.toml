@@ -1,0 +1,47 @@
+mainSections = ["post"]
+rssFullContent = true
+favicon = "img/favicon.png"
+
+[footer]
+    since = 2026
+
+[sidebar]
+    emoji = "🫡"
+    subtitle = "二进制安全学习笔记"
+    avatar = "img/avatar.png"
+
+[article]
+    headingAnchor = true
+    math = false
+    toc = true
+    readingTime = true
+
+    [article.list]
+        # 列表卡片上显示标签
+        showTags = true
+
+    [article.license]
+        enabled = true
+        default = "本文采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 许可协议，转载请注明出处。"
+
+    [article.alertIcon]
+        note = "📝"
+        tip = "💡"
+        important = "📌"
+        warning = "⚠️"
+        caution = "🚨"
+
+[widgets]
+    homepage = [
+        { type = "archives", params = { limit = 5 } },
+        { type = "categories", params = { limit = 10 } },
+    ]
+    page = [{ type = "toc" }]
+
+[colorScheme]
+    toggle = true
+    default = "auto"
+
+[comments]
+    enabled = false
+    provider = "giscus"

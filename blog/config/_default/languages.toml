@@ -1,0 +1,8 @@
+[zh]
+    label = "简体中文"
+    title = "0xSec"
+    weight = 1
+    locale = "zh-CN"
+
+    [zh.params.sidebar]
+        subtitle = "二进制安全学习笔记"

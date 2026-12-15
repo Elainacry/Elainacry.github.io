@@ -1,0 +1,20 @@
+{{- $scope := default "homepage" .Scope -}}
+{{- $context := .Context -}}
+{{- with (index .Context.Site.Params.widgets $scope) -}}
+    <aside class="sidebar right-sidebar sticky">
+        {{/* 首页右侧栏顶部：机械时钟（参考站同款） */}}
+        {{- if eq $scope "homepage" }}
+            {{ partial "custom/clock" $context }}
+        {{- end }}
+        {{ range $widget := . }}
+            {{ if templates.Exists (printf "_partials/widget/%s.html" .type) }}
+                <!-- Ensure that the `params` is not nil -->
+                {{- $params := default dict .params -}}
+
+                {{ partial (printf "widget/%s" .type) (dict "Context" $context "Params" $params) }}
+            {{ else }}
+                {{ warnf "Widget %s not found" .type }}
+            {{ end }}
+        {{ end }}
+    </aside>
+{{ end }}
