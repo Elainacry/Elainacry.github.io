@@ -1,13 +1,13 @@
 mainSections = ["post"]
 rssFullContent = true
-favicon = "img/favicon.png"
+favicon = "img/favicon-breeze.png"
 
 [footer]
     since = 2026
 
 [sidebar]
     subtitle = "二进制安全学习笔记"
-    avatar = "img/avatar.png"
+    avatar = "img/avatar-breeze.png"
 
 [article]
     headingAnchor = true
