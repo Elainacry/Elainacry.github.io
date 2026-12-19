@@ -6,6 +6,9 @@ defaultContentLanguage = "zh"
 # 中文内容需要开启，保证 .Summary / .WordCount 正常
 hasCJKLanguage = true
 
+# 含大量 GIF 的文章渲染较慢，放宽构建超时（默认 1 分钟）
+timeout = "10m"
+
 [pagination]
     pagerSize = 5
 
