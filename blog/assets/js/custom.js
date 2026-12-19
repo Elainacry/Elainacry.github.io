@@ -6,7 +6,7 @@
 
     /* ---------- 中英文自动空格 ---------- */
     var panguScript = document.createElement("script");
-    panguScript.src = "//cdn.bootcss.com/pangu/4.0.7/pangu.min.js";
+    panguScript.src = SITE_BASE + "lib/pangu.min.js";
     panguScript.addEventListener("load", function () {
         if (window.pangu) window.pangu.spacingPage();
     });
@@ -48,23 +48,29 @@
     function initTocHide() {
         var toc = document.querySelector(".widget--toc");
         if (!toc) return;
+        var ticking = false;
         window.addEventListener(
             "scroll",
             function () {
-                document.querySelectorAll(".open").forEach(function (ul) {
-                    ul.classList.remove("open");
+                if (ticking) return;
+                ticking = true;
+                window.requestAnimationFrame(function () {
+                    ticking = false;
+                    document.querySelectorAll(".open").forEach(function (ul) {
+                        ul.classList.remove("open");
+                    });
+                    var currentLi = document.querySelector(".active-class");
+                    if (!currentLi) return;
+                    if (currentLi.children.length > 1) {
+                        currentLi.children[1].classList.add("open");
+                    }
+                    var ul = currentLi.parentElement;
+                    do {
+                        ul.classList.add("open");
+                        var parent = ul.parentElement;
+                        ul = parent ? parent.parentElement : null;
+                    } while (ul && (ul.localName === "ul" || ul.localName === "ol"));
                 });
-                var currentLi = document.querySelector(".active-class");
-                if (!currentLi) return;
-                if (currentLi.children.length > 1) {
-                    currentLi.children[1].classList.add("open");
-                }
-                var ul = currentLi.parentElement;
-                do {
-                    ul.classList.add("open");
-                    var parent = ul.parentElement;
-                    ul = parent ? parent.parentElement : null;
-                } while (ul && (ul.localName === "ul" || ul.localName === "ol"));
             },
             { passive: true }
         );

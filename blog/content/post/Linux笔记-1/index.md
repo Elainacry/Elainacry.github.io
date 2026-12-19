@@ -1,6 +1,7 @@
 ---
 title: "Linux命令-1"
-description: "Liux基础命令"
+description: "Linux基础命令"
+slug: "linux-notes-1"
 date: 2026-12-15
 categories:
   - Linux

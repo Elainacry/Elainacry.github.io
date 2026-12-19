@@ -13,7 +13,6 @@ tags:
 image: "cover-pwn2.webp"
 ---
 
-[TOC]
 
 **前文：以下是我入门 PWN 的记录，欢迎各位前来观看，小弟领教！**
 

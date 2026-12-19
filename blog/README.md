@@ -49,7 +49,7 @@ image: "cover.webp"
 | 想改什么 | 改哪里 |
 | --- | --- |
 | 站点名称、副标题 | `config/_default/languages.toml`、`config/_default/params.toml` |
-| 头像 / favicon | `assets/img/avatar.png`、`assets/img/favicon.png` |
+| 头像 / favicon | `assets/img/avatar-breeze.webp`、`assets/img/favicon-breeze.png` |
 | 导航菜单、社交链接 | `config/_default/menu.toml` |
 | 分类标签颜色 | `content/categories/<分类>/_index.md` 的 `params.style` |
 | 自定义样式 | `assets/scss/custom.scss` |
@@ -57,29 +57,20 @@ image: "cover.webp"
 
 ## 构建与部署
 
-### 方式一：主页仓库子页面（/blog/，当前使用）
+### 方式一：部署到主页仓库（根路径，当前使用）
 
 1. 双击项目根目录的 `publish-to-homepage.bat`
    - 自动克隆 `https://github.com/Elainacry/Elainacry.github.io.git` 到上级目录
-   - 将博客源码同步到该仓库的 `blog/` 子目录（自动排除构建产物与本地工具）
+   - 将博客源码镜像同步到该仓库的 `blog/` 子目录（`/MIR` 模式，自动清理旧文件）
    - 安装 `.github/workflows/deploy-blog.yml`
    - 自动提交
 2. 进入 `D:\CodeArts_File\Elainacry.github.io`，执行 `git push -u origin main`
-3. 主页仓库 **Settings → Pages → Source** 选择 **GitHub Actions**
-4. 访问 `https://elainacry.github.io/blog/`
+3. 主页仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**
+4. 访问 `https://elainacry.github.io/`（博客即主页，原 `Tips.html`、`WriteUp/` 保留）
 
-> 如果主页仓库根已有其他主页文件，工作流会把它们一并复制进部署产物，保留原主页。
+> 部署工作流：Hugo Extended + Dart Sass 1.77.8，源码位于 `blog/` 子目录，构建产物输出到仓库根。
 
-### 方式二：独立仓库（GitHub Actions）
-
-1. 在 GitHub 新建仓库，将本项目推送到 `main` 分支（主题已作为普通目录包含，无需 submodule）
-2. 仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**
-3. 推送代码后 `.github/workflows/hugo.yml` 会自动构建并发布
-4. 访问 `https://<用户名>.github.io/<仓库名>/`；若仓库名为 `<用户名>.github.io`，访问 `https://<用户名>.github.io/`
-
-工作流会自动注入正确的 `baseURL`，项目仓库的子路径也无需手动修改。
-
-### 方式三：手动构建上传
+### 方式二：手动构建上传
 
 ```bat
 build.bat

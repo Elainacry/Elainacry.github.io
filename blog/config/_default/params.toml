@@ -7,7 +7,7 @@ favicon = "img/favicon-breeze.png"
 
 [sidebar]
     subtitle = "一个菜鸟PWNer"
-    avatar = "img/avatar-breeze.png"
+    avatar = "img/avatar-breeze.webp"
 
 [article]
     headingAnchor = true
@@ -17,7 +17,7 @@ favicon = "img/favicon-breeze.png"
 
     [article.list]
         # 列表卡片上显示标签
-        showTags = true
+        showTags = false
 
     [article.license]
         enabled = true
