@@ -1,7 +1,7 @@
 ---
 title: "排序算法学习笔记"
 description: "记录学习的排序算法，可供复习参考"
-slug: "sort—note"
+slug: "sort-note"
 date: 2026-12-19
 categories:
   - 算法
