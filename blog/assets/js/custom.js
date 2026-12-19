@@ -136,12 +136,63 @@
         });
     }
 
+    /* ---------- 天气明暗模式切换（访问者选择） ---------- */
+    function initWeatherSchemeToggle() {
+        var sidebar = document.querySelector(".left-sidebar");
+        if (!sidebar) return;
+        if (document.getElementById("weather-scheme-toggle")) return;
+
+        var modes = [
+            { value: "auto", label: "☁️ 跟随天气" },
+            { value: "light", label: "☀️ 仅亮色" },
+            { value: "dark", label: "🌙 仅暗色" }
+        ];
+
+        function currentIndex() {
+            var saved = "auto";
+            try {
+                saved = localStorage.getItem("WeatherSchemeMode") || "auto";
+            } catch (error) {
+                saved = "auto";
+            }
+            for (var i = 0; i < modes.length; i++) {
+                if (modes[i].value === saved) return i;
+            }
+            return 0;
+        }
+
+        var toggle = document.createElement("div");
+        toggle.id = "weather-scheme-toggle";
+        toggle.className = "weather-scheme-toggle";
+        toggle.title = "切换天气联动的明暗模式";
+
+        function render() {
+            toggle.textContent = modes[currentIndex()].label;
+        }
+
+        toggle.addEventListener("click", function () {
+            var next = (currentIndex() + 1) % modes.length;
+            try {
+                localStorage.setItem("WeatherSchemeMode", modes[next].value);
+            } catch (error) {
+                /* ignore storage errors */
+            }
+            render();
+            if (typeof window.applyWeatherSchemeNow === "function") {
+                window.applyWeatherSchemeNow();
+            }
+        });
+
+        render();
+        sidebar.appendChild(toggle);
+    }
+
     /* ---------- 初始化 ---------- */
     window.addEventListener("load", function () {
         initTime();
         initTocHide();
         initScrollTop();
         initCodeMoreBox();
-
+        initWeatherSchemeToggle();
     });
 })();

@@ -132,3 +132,21 @@ html:not([data-scheme="dark"]) {
         box-shadow: var(--shadow-l1);
     }
 }
+/* ==================== 天气明暗模式切换按钮 ==================== */
+.weather-scheme-toggle {
+    margin: 12px 0 0;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background-color: var(--card-background);
+    color: var(--card-text-color-secondary);
+    font-size: 1.4rem;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: var(--shadow-l1);
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.weather-scheme-toggle:hover {
+    color: var(--card-text-color-main);
+}

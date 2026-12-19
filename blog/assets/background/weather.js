@@ -477,19 +477,44 @@
         }, 450);
     }
 
+    /* ---------- 天气明暗模式（访问者可选：auto 跟随天气 / light 仅亮色 / dark 仅暗色） ---------- */
+    function getSchemeMode() {
+        try {
+            return localStorage.getItem("WeatherSchemeMode") || "auto";
+        } catch (error) {
+            return "auto";
+        }
+    }
+
+    function decideWeatherScheme(weather) {
+        var mode = getSchemeMode();
+        if (mode === "light") return "light";
+        if (mode === "dark") return "dark";
+        return weather === "rain" || weather === "firefly" ? "dark" : "light";
+    }
+
     function applyWeatherScheme(weather) {
-        var target = weather === "rain" || weather === "firefly" ? "dark" : "light";
-        /* 首次加载不强制切换明暗，遵循用户当前偏好 */
+        var mode = getSchemeMode();
+        var target = decideWeatherScheme(weather);
+        /* 首次加载：跟随模式 auto 时不强制切换，遵循用户当前偏好 */
         if (!weatherSchemeInitialized) {
             weatherSchemeInitialized = true;
-            weatherForcedScheme = document.documentElement.dataset.scheme || target;
-            return;
+            if (mode === "auto") {
+                weatherForcedScheme = document.documentElement.dataset.scheme || target;
+                return;
+            }
         }
         if (weatherForcedScheme === target) return;
         weatherForcedScheme = target;
         startSchemeTransition();
         document.documentElement.dataset.scheme = target;
     }
+
+    /* 供模式切换按钮调用：立即按当前模式应用 */
+    window.applyWeatherSchemeNow = function () {
+        weatherForcedScheme = null;
+        applyWeatherScheme(currentWeather);
+    };
 
     function startWeather(weather) {
         currentWeather = weather;
