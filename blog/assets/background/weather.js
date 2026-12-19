@@ -14,16 +14,16 @@
     "use strict";
 
     var WEATHER_CONFIG = {
-        order: ["snow", "rain", "sakura", "clover", "firefly", "maple", "ginkgo"],
-        switchIntervalMs: 60 * 1000,
+        order: ["snow", "rain", "sakura", "firefly", "ginkgo"],
+        switchIntervalMs: 20 * 1000,
         fadeDurationMs: 1500,
         particleCount: {
-            snow: 120,
+            snow: 30,
             rain: 150,
             sakura: 50,
-            clover: 12,
+
             firefly: 40,
-            maple: 14,
+
             ginkgo: 16
         }
     };
@@ -34,7 +34,7 @@
     /* 明暗模式下的粒子颜色 */
     var PARTICLE_COLORS = {
         light: {
-            snow: "rgba(138, 156, 184, 0.80)",
+            snow: "rgba(125, 175, 225, 0.85)",
             rain: "rgba(96, 125, 165, 0.45)"
         },
         dark: {
@@ -55,7 +55,7 @@
     Snowflake.prototype.reset = function (width, height, randomY) {
         this.x = Math.random() * width;
         this.y = randomY ? Math.random() * height : -10 - Math.random() * 20;
-        this.radius = 0.8 + Math.random() * 2.2;
+        this.radius = 1.6 + Math.random() * 1.6;
         this.speedY = 0.4 + Math.random() * 1.1;
         this.sway = 0.4 + Math.random() * 1.2;
         this.phase = Math.random() * Math.PI * 2;
@@ -108,8 +108,8 @@
     Raindrop.prototype.reset = function (width, height, randomY) {
         this.x = Math.random() * (width + 240) - 120;
         this.y = randomY ? Math.random() * height : -20 - Math.random() * 40;
-        this.length = 12 + Math.random() * 16;
-        this.speedY = 9 + Math.random() * 7;
+        this.length = 8 + Math.random() * 10;
+        this.speedY = 5 + Math.random() * 4;
         this.speedX = 1.2 + Math.random() * 1.6;
     };
 
@@ -174,27 +174,29 @@
         cxt.restore();
     };
 
-    /* ==================== 枫叶 ==================== */
+    /* ==================== 星星 ==================== */
     function MapleLeaf(width, height) {
         this.reset(width, height);
     }
 
     MapleLeaf.prototype.reset = function (width, height) {
         this.x = Math.random() * width;
-        this.y = -30 - Math.random() * height * 0.6;
-        this.size = 7 + Math.random() * 7;
+        this.y = -20 - Math.random() * height * 0.6;
+        this.size = 3 + Math.random() * 4;
         this.rotation = Math.random() * Math.PI * 2;
-        this.rotationSpeed = (Math.random() - 0.5) * 0.02;
-        this.speedX = -0.7 + Math.random() * 1.2;
-        this.speedY = 0.7 + Math.random() * 0.7;
-        this.sway = 0.5 + Math.random() * 1.0;
+        this.rotationSpeed = (Math.random() - 0.5) * 0.01;
+        this.speedX = -0.6 + Math.random() * 1.2;
+        this.speedY = 0.35 + Math.random() * 0.45;
+        this.sway = 0.6 + Math.random() * 1.0;
         this.phase = Math.random() * Math.PI * 2;
-        this.phaseSpeed = 0.004 + Math.random() * 0.008;
-        this.color = Math.random() > 0.5 ? "rgba(217, 95, 43, 0.55)" : "rgba(201, 74, 43, 0.55)";
+        this.phaseSpeed = 0.01 + Math.random() * 0.015;
+        this.twinkle = Math.random() * Math.PI * 2;
+        this.twinkleSpeed = 0.02 + Math.random() * 0.03;
     };
 
     MapleLeaf.prototype.update = function (dt, width, height) {
         this.phase += this.phaseSpeed * dt;
+        this.twinkle += this.twinkleSpeed * dt;
         this.x += (this.speedX + Math.sin(this.phase) * this.sway) * dt;
         this.y += this.speedY * dt;
         this.rotation += this.rotationSpeed * dt;
@@ -206,54 +208,56 @@
 
     MapleLeaf.prototype.draw = function (cxt) {
         var s = this.size;
+        var alpha = 0.45 + 0.55 * Math.abs(Math.sin(this.twinkle));
         cxt.save();
         cxt.translate(this.x, this.y);
-        cxt.rotate(this.rotation);
-        cxt.fillStyle = this.color;
+        cxt.rotate(this.rotation + Math.sin(this.phase) * 0.15);
+        cxt.globalAlpha = cxt.globalAlpha * alpha;
+        cxt.fillStyle = "rgba(255, 215, 100, 1)";
+        cxt.shadowColor = "rgba(255, 215, 100, 0.9)";
+        cxt.shadowBlur = 10;
         cxt.beginPath();
-        cxt.moveTo(0, -s);
-        cxt.lineTo(0.35 * s, -0.2 * s);
-        cxt.lineTo(s, -0.45 * s);
-        cxt.lineTo(0.6 * s, 0.1 * s);
-        cxt.lineTo(0.9 * s, 0.6 * s);
-        cxt.lineTo(0.25 * s, 0.45 * s);
-        cxt.lineTo(0, 0.9 * s);
-        cxt.lineTo(-0.25 * s, 0.45 * s);
-        cxt.lineTo(-0.9 * s, 0.6 * s);
-        cxt.lineTo(-0.6 * s, 0.1 * s);
-        cxt.lineTo(-s, -0.45 * s);
-        cxt.lineTo(-0.35 * s, -0.2 * s);
+        for (var i = 0; i < 10; i++) {
+            var r = i % 2 === 0 ? s : s * 0.45;
+            var ang = (i * Math.PI) / 5 - Math.PI / 2;
+            var px = Math.cos(ang) * r;
+            var py = Math.sin(ang) * r;
+            if (i === 0) {
+                cxt.moveTo(px, py);
+            } else {
+                cxt.lineTo(px, py);
+            }
+        }
         cxt.closePath();
         cxt.fill();
         cxt.restore();
     };
 
-    /* ==================== 银杏叶 ==================== */
+    /* ==================== 蒲公英 ==================== */
     function GinkgoLeaf(width, height) {
         this.reset(width, height);
     }
 
     GinkgoLeaf.prototype.reset = function (width, height) {
-        this.x = Math.random() * width;
-        this.y = -30 - Math.random() * height * 0.6;
-        this.size = 6 + Math.random() * 5;
+        this.x = -30 - Math.random() * 60;
+        this.y = Math.random() * height;
+        this.size = 5 + Math.random() * 3;
         this.rotation = Math.random() * Math.PI * 2;
-        this.rotationSpeed = (Math.random() - 0.5) * 0.025;
-        this.speedX = -0.9 + Math.random() * 1.0;
-        this.speedY = 0.7 + Math.random() * 0.6;
-        this.sway = 0.5 + Math.random() * 0.9;
+        this.rotationSpeed = (Math.random() - 0.5) * 0.012;
+        this.speedX = 2.0 + Math.random() * 1.2;
+        this.speedY = -0.12 + Math.random() * 0.24;
+        this.sway = 0.8 + Math.random() * 0.8;
         this.phase = Math.random() * Math.PI * 2;
-        this.phaseSpeed = 0.004 + Math.random() * 0.008;
+        this.phaseSpeed = 0.006 + Math.random() * 0.01;
     };
 
     GinkgoLeaf.prototype.update = function (dt, width, height) {
         this.phase += this.phaseSpeed * dt;
-        this.x += (this.speedX + Math.sin(this.phase) * this.sway) * dt;
+        this.x += (this.speedX + Math.sin(this.phase) * this.sway * 0.25) * dt;
         this.y += this.speedY * dt;
         this.rotation += this.rotationSpeed * dt;
-        if (this.y > height + 30 || this.x < -40 || this.x > width + 40) {
+        if (this.x > width + 40 || this.y < -40 || this.y > height + 40) {
             this.reset(width, height);
-            this.y = -20;
         }
     };
 
@@ -262,18 +266,38 @@
         cxt.save();
         cxt.translate(this.x, this.y);
         cxt.rotate(this.rotation);
-        cxt.fillStyle = "rgba(232, 176, 58, 0.6)";
-        cxt.beginPath();
-        cxt.moveTo(0, s * 0.6);
-        cxt.arc(0, 0, s, -Math.PI * 0.85, -Math.PI * 0.15, false);
-        cxt.closePath();
-        cxt.fill();
-        cxt.strokeStyle = "rgba(180, 130, 40, 0.55)";
-        cxt.lineWidth = 1;
+        /* 种柄与种子（带根） */
+        cxt.strokeStyle = "rgba(190, 170, 140, 0.85)";
+        cxt.lineWidth = 0.8;
         cxt.beginPath();
         cxt.moveTo(0, 0);
-        cxt.lineTo(0, s * 0.6);
+        cxt.quadraticCurveTo(s * 0.2, s * 1.1, s * 0.08, s * 2.0);
         cxt.stroke();
+        cxt.fillStyle = "rgba(190, 170, 140, 0.9)";
+        cxt.beginPath();
+        cxt.ellipse(s * 0.08, s * 2.0, s * 0.1, s * 0.24, 0.2, 0, Math.PI * 2);
+        cxt.fill();
+        /* 冠毛伞：向上展开 */
+        cxt.strokeStyle = "rgba(255, 255, 255, 0.9)";
+        cxt.fillStyle = "rgba(255, 255, 255, 0.95)";
+        cxt.lineWidth = 0.5;
+        for (var i = 0; i < 12; i++) {
+            var ang = -Math.PI / 2 + (i - 5.5) * 0.24;
+            var len = s * (1.0 + Math.sin(this.phase + i * 0.7) * 0.12);
+            var ex = Math.cos(ang) * len;
+            var ey = Math.sin(ang) * len;
+            cxt.beginPath();
+            cxt.moveTo(0, 0);
+            cxt.quadraticCurveTo(ex * 0.4, ey * 0.75, ex, ey);
+            cxt.stroke();
+            cxt.beginPath();
+            cxt.arc(ex, ey, 0.55, 0, Math.PI * 2);
+            cxt.fill();
+        }
+        cxt.fillStyle = "rgba(240, 240, 230, 0.9)";
+        cxt.beginPath();
+        cxt.arc(0, 0, s * 0.22, 0, Math.PI * 2);
+        cxt.fill();
         cxt.restore();
     };
 
@@ -285,7 +309,7 @@
     CloverLeaf.prototype.reset = function (width, height) {
         this.x = Math.random() * width;
         this.y = -30 - Math.random() * height * 0.6;
-        this.size = 4 + Math.random() * 3.5;
+        this.size = 3 + Math.random() * 2.5;
         this.rotation = Math.random() * Math.PI * 2;
         this.rotationSpeed = (Math.random() - 0.5) * 0.02;
         this.speedX = -0.6 + Math.random() * 1.0;
@@ -306,18 +330,44 @@
         }
     };
 
+    /* 旅行青蛙风格：圆润心形叶片 */
+    function drawHeartLeaf(cxt, cx, cy, size, angle) {
+        cxt.save();
+        cxt.translate(cx, cy);
+        cxt.rotate(angle);
+        cxt.beginPath();
+        cxt.moveTo(0, -size);
+        cxt.bezierCurveTo(size, -size * 0.55, size * 0.95, size * 0.45, 0, size * 0.6);
+        cxt.bezierCurveTo(-size * 0.95, size * 0.45, -size, -size * 0.55, 0, -size);
+        cxt.closePath();
+        cxt.fillStyle = "rgba(139, 195, 118, 0.7)";
+        cxt.fill();
+        cxt.strokeStyle = "rgba(96, 148, 82, 0.45)";
+        cxt.lineWidth = 0.7;
+        cxt.stroke();
+        cxt.strokeStyle = "rgba(96, 148, 82, 0.55)";
+        cxt.beginPath();
+        cxt.moveTo(0, -size * 0.85);
+        cxt.lineTo(0, size * 0.35);
+        cxt.stroke();
+        cxt.restore();
+    }
+
     CloverLeaf.prototype.draw = function (cxt) {
         var s = this.size;
         cxt.save();
         cxt.translate(this.x, this.y);
         cxt.rotate(this.rotation);
-        cxt.fillStyle = "rgba(74, 158, 92, 0.6)";
         for (var i = 0; i < 4; i++) {
             var ang = (i * Math.PI) / 2;
-            cxt.beginPath();
-            cxt.ellipse(Math.cos(ang) * s * 0.55, Math.sin(ang) * s * 0.55, s * 0.42, s * 0.28, ang, 0, Math.PI * 2);
-            cxt.fill();
+            drawHeartLeaf(cxt, Math.cos(ang) * s * 0.5, Math.sin(ang) * s * 0.5, s * 0.55, ang + Math.PI / 2);
         }
+        cxt.strokeStyle = "rgba(110, 160, 90, 0.5)";
+        cxt.lineWidth = 0.9;
+        cxt.beginPath();
+        cxt.moveTo(0, s * 0.2);
+        cxt.quadraticCurveTo(s * 0.1, s * 0.7, s * 0.04, s * 1.0);
+        cxt.stroke();
         cxt.restore();
     };
 
@@ -329,7 +379,7 @@
     Firefly.prototype.reset = function (width, height) {
         this.x = Math.random() * width;
         this.y = Math.random() * height;
-        this.radius = 0.8 + Math.random() * 1.5;
+        this.radius = 1.1 + Math.random() * 2.0;
         this.speedX = (Math.random() - 0.5) * 0.28;
         this.speedY = (Math.random() - 0.5) * 0.22;
         this.phase = Math.random() * Math.PI * 2;
@@ -347,13 +397,13 @@
     };
 
     Firefly.prototype.draw = function (cxt) {
-        var glow = 0.25 + 0.75 * Math.abs(Math.sin(this.phase));
+        var glow = 0.55 + 0.45 * Math.abs(Math.sin(this.phase));
         var baseAlpha = cxt.globalAlpha;
         cxt.save();
         cxt.globalAlpha = baseAlpha * glow;
-        cxt.fillStyle = "rgba(255, 224, 102, 0.9)";
-        cxt.shadowColor = "rgba(255, 224, 102, 0.9)";
-        cxt.shadowBlur = 8;
+        cxt.fillStyle = "rgba(255, 248, 175, 1)";
+        cxt.shadowColor = "rgba(255, 240, 150, 1)";
+        cxt.shadowBlur = 24;
         cxt.beginPath();
         cxt.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
         cxt.fill();
@@ -414,9 +464,8 @@
         }
     }
 
-    /* ---------- 下雨时临时切换暗色模式（雨停/切走自动恢复，不改用户偏好） ---------- */
-    var weatherForcedDark = false;
-    var schemeBeforeWeather = null;
+    /* ---------- 下雨/萤火时切换暗色，其他天气自动切回亮色 ---------- */
+    var weatherForcedScheme = null;
     var schemeTransitionTimer = null;
 
     function startSchemeTransition() {
@@ -427,33 +476,12 @@
         }, 850);
     }
 
-    function computedScheme() {
-        var pref = localStorage.getItem("StackColorScheme");
-        if (pref === "dark") return "dark";
-        if (pref === "light") return "light";
-        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    }
-
     function applyWeatherScheme(weather) {
-        if (weather === "rain") {
-            if (weatherForcedDark) return;
-            var pref = localStorage.getItem("StackColorScheme") || "auto";
-            var current = document.documentElement.dataset.scheme || computedScheme();
-            if (current !== "dark") {
-                schemeBeforeWeather = { pref: pref, scheme: current };
-                weatherForcedDark = true;
-                startSchemeTransition();
-                document.documentElement.dataset.scheme = "dark";
-            }
-        } else if (weatherForcedDark) {
-            weatherForcedDark = false;
-            var nowPref = localStorage.getItem("StackColorScheme") || "auto";
-            if (schemeBeforeWeather && nowPref === schemeBeforeWeather.pref) {
-                startSchemeTransition();
-                document.documentElement.dataset.scheme = computedScheme();
-            }
-            schemeBeforeWeather = null;
-        }
+        var target = weather === "rain" || weather === "firefly" ? "dark" : "light";
+        if (weatherForcedScheme === target) return;
+        weatherForcedScheme = target;
+        startSchemeTransition();
+        document.documentElement.dataset.scheme = target;
     }
 
     function startWeather(weather) {
