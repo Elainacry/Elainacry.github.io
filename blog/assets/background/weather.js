@@ -14,13 +14,17 @@
     "use strict";
 
     var WEATHER_CONFIG = {
-        order: ["snow", "rain", "sakura"],
+        order: ["snow", "rain", "sakura", "clover", "firefly", "maple", "ginkgo"],
         switchIntervalMs: 60 * 1000,
         fadeDurationMs: 1500,
         particleCount: {
             snow: 120,
             rain: 150,
-            sakura: 50
+            sakura: 50,
+            clover: 12,
+            firefly: 40,
+            maple: 14,
+            ginkgo: 16
         }
     };
 
@@ -68,10 +72,32 @@
     };
 
     Snowflake.prototype.draw = function (cxt, color) {
-        cxt.beginPath();
-        cxt.fillStyle = color;
-        cxt.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        cxt.fill();
+        var r = this.radius * 1.8;
+        cxt.save();
+        cxt.translate(this.x, this.y);
+        cxt.rotate(this.phase);
+        cxt.strokeStyle = color;
+        cxt.lineWidth = Math.max(0.6, this.radius * 0.3);
+        cxt.lineCap = "round";
+        for (var i = 0; i < 6; i++) {
+            var ang = (i * Math.PI) / 3;
+            var ex = Math.cos(ang) * r;
+            var ey = Math.sin(ang) * r;
+            cxt.beginPath();
+            cxt.moveTo(0, 0);
+            cxt.lineTo(ex, ey);
+            cxt.stroke();
+            var bx = ex * 0.62;
+            var by = ey * 0.62;
+            for (var side = -1; side <= 1; side += 2) {
+                var bAng = ang + side * 0.55;
+                cxt.beginPath();
+                cxt.moveTo(bx, by);
+                cxt.lineTo(bx + Math.cos(bAng) * r * 0.38, by + Math.sin(bAng) * r * 0.38);
+                cxt.stroke();
+            }
+        }
+        cxt.restore();
     };
 
     /* ==================== 雨 ==================== */
@@ -148,6 +174,192 @@
         cxt.restore();
     };
 
+    /* ==================== 枫叶 ==================== */
+    function MapleLeaf(width, height) {
+        this.reset(width, height);
+    }
+
+    MapleLeaf.prototype.reset = function (width, height) {
+        this.x = Math.random() * width;
+        this.y = -30 - Math.random() * height * 0.6;
+        this.size = 7 + Math.random() * 7;
+        this.rotation = Math.random() * Math.PI * 2;
+        this.rotationSpeed = (Math.random() - 0.5) * 0.02;
+        this.speedX = -0.7 + Math.random() * 1.2;
+        this.speedY = 0.7 + Math.random() * 0.7;
+        this.sway = 0.5 + Math.random() * 1.0;
+        this.phase = Math.random() * Math.PI * 2;
+        this.phaseSpeed = 0.004 + Math.random() * 0.008;
+        this.color = Math.random() > 0.5 ? "rgba(217, 95, 43, 0.55)" : "rgba(201, 74, 43, 0.55)";
+    };
+
+    MapleLeaf.prototype.update = function (dt, width, height) {
+        this.phase += this.phaseSpeed * dt;
+        this.x += (this.speedX + Math.sin(this.phase) * this.sway) * dt;
+        this.y += this.speedY * dt;
+        this.rotation += this.rotationSpeed * dt;
+        if (this.y > height + 30 || this.x < -40 || this.x > width + 40) {
+            this.reset(width, height);
+            this.y = -20;
+        }
+    };
+
+    MapleLeaf.prototype.draw = function (cxt) {
+        var s = this.size;
+        cxt.save();
+        cxt.translate(this.x, this.y);
+        cxt.rotate(this.rotation);
+        cxt.fillStyle = this.color;
+        cxt.beginPath();
+        cxt.moveTo(0, -s);
+        cxt.lineTo(0.35 * s, -0.2 * s);
+        cxt.lineTo(s, -0.45 * s);
+        cxt.lineTo(0.6 * s, 0.1 * s);
+        cxt.lineTo(0.9 * s, 0.6 * s);
+        cxt.lineTo(0.25 * s, 0.45 * s);
+        cxt.lineTo(0, 0.9 * s);
+        cxt.lineTo(-0.25 * s, 0.45 * s);
+        cxt.lineTo(-0.9 * s, 0.6 * s);
+        cxt.lineTo(-0.6 * s, 0.1 * s);
+        cxt.lineTo(-s, -0.45 * s);
+        cxt.lineTo(-0.35 * s, -0.2 * s);
+        cxt.closePath();
+        cxt.fill();
+        cxt.restore();
+    };
+
+    /* ==================== 银杏叶 ==================== */
+    function GinkgoLeaf(width, height) {
+        this.reset(width, height);
+    }
+
+    GinkgoLeaf.prototype.reset = function (width, height) {
+        this.x = Math.random() * width;
+        this.y = -30 - Math.random() * height * 0.6;
+        this.size = 6 + Math.random() * 5;
+        this.rotation = Math.random() * Math.PI * 2;
+        this.rotationSpeed = (Math.random() - 0.5) * 0.025;
+        this.speedX = -0.9 + Math.random() * 1.0;
+        this.speedY = 0.7 + Math.random() * 0.6;
+        this.sway = 0.5 + Math.random() * 0.9;
+        this.phase = Math.random() * Math.PI * 2;
+        this.phaseSpeed = 0.004 + Math.random() * 0.008;
+    };
+
+    GinkgoLeaf.prototype.update = function (dt, width, height) {
+        this.phase += this.phaseSpeed * dt;
+        this.x += (this.speedX + Math.sin(this.phase) * this.sway) * dt;
+        this.y += this.speedY * dt;
+        this.rotation += this.rotationSpeed * dt;
+        if (this.y > height + 30 || this.x < -40 || this.x > width + 40) {
+            this.reset(width, height);
+            this.y = -20;
+        }
+    };
+
+    GinkgoLeaf.prototype.draw = function (cxt) {
+        var s = this.size;
+        cxt.save();
+        cxt.translate(this.x, this.y);
+        cxt.rotate(this.rotation);
+        cxt.fillStyle = "rgba(232, 176, 58, 0.6)";
+        cxt.beginPath();
+        cxt.moveTo(0, s * 0.6);
+        cxt.arc(0, 0, s, -Math.PI * 0.85, -Math.PI * 0.15, false);
+        cxt.closePath();
+        cxt.fill();
+        cxt.strokeStyle = "rgba(180, 130, 40, 0.55)";
+        cxt.lineWidth = 1;
+        cxt.beginPath();
+        cxt.moveTo(0, 0);
+        cxt.lineTo(0, s * 0.6);
+        cxt.stroke();
+        cxt.restore();
+    };
+
+    /* ==================== 四叶草 ==================== */
+    function CloverLeaf(width, height) {
+        this.reset(width, height);
+    }
+
+    CloverLeaf.prototype.reset = function (width, height) {
+        this.x = Math.random() * width;
+        this.y = -30 - Math.random() * height * 0.6;
+        this.size = 4 + Math.random() * 3.5;
+        this.rotation = Math.random() * Math.PI * 2;
+        this.rotationSpeed = (Math.random() - 0.5) * 0.02;
+        this.speedX = -0.6 + Math.random() * 1.0;
+        this.speedY = 0.55 + Math.random() * 0.55;
+        this.sway = 0.4 + Math.random() * 0.8;
+        this.phase = Math.random() * Math.PI * 2;
+        this.phaseSpeed = 0.004 + Math.random() * 0.008;
+    };
+
+    CloverLeaf.prototype.update = function (dt, width, height) {
+        this.phase += this.phaseSpeed * dt;
+        this.x += (this.speedX + Math.sin(this.phase) * this.sway) * dt;
+        this.y += this.speedY * dt;
+        this.rotation += this.rotationSpeed * dt;
+        if (this.y > height + 30 || this.x < -40 || this.x > width + 40) {
+            this.reset(width, height);
+            this.y = -20;
+        }
+    };
+
+    CloverLeaf.prototype.draw = function (cxt) {
+        var s = this.size;
+        cxt.save();
+        cxt.translate(this.x, this.y);
+        cxt.rotate(this.rotation);
+        cxt.fillStyle = "rgba(74, 158, 92, 0.6)";
+        for (var i = 0; i < 4; i++) {
+            var ang = (i * Math.PI) / 2;
+            cxt.beginPath();
+            cxt.ellipse(Math.cos(ang) * s * 0.55, Math.sin(ang) * s * 0.55, s * 0.42, s * 0.28, ang, 0, Math.PI * 2);
+            cxt.fill();
+        }
+        cxt.restore();
+    };
+
+    /* ==================== 萤火 / 光点 ==================== */
+    function Firefly(width, height) {
+        this.reset(width, height);
+    }
+
+    Firefly.prototype.reset = function (width, height) {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.radius = 0.8 + Math.random() * 1.5;
+        this.speedX = (Math.random() - 0.5) * 0.28;
+        this.speedY = (Math.random() - 0.5) * 0.22;
+        this.phase = Math.random() * Math.PI * 2;
+        this.phaseSpeed = 0.01 + Math.random() * 0.02;
+    };
+
+    Firefly.prototype.update = function (dt, width, height) {
+        this.phase += this.phaseSpeed * dt;
+        this.x += this.speedX * dt;
+        this.y += this.speedY * dt;
+        if (this.x < -20) this.x = width + 20;
+        if (this.x > width + 20) this.x = -20;
+        if (this.y < -20) this.y = height + 20;
+        if (this.y > height + 20) this.y = -20;
+    };
+
+    Firefly.prototype.draw = function (cxt) {
+        var glow = 0.25 + 0.75 * Math.abs(Math.sin(this.phase));
+        var baseAlpha = cxt.globalAlpha;
+        cxt.save();
+        cxt.globalAlpha = baseAlpha * glow;
+        cxt.fillStyle = "rgba(255, 224, 102, 0.9)";
+        cxt.shadowColor = "rgba(255, 224, 102, 0.9)";
+        cxt.shadowBlur = 8;
+        cxt.beginPath();
+        cxt.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        cxt.fill();
+        cxt.restore();
+    };
+
     /* ==================== 天气引擎 ==================== */
     var canvas = document.createElement("canvas");
     canvas.id = CANVAS_ID;
@@ -160,7 +372,7 @@
 
     /* 支持 ?weather=snow|rain|sakura 直接预览指定天气 */
     function getInitialWeatherIndex() {
-        var match = /[?&]weather=(snow|rain|sakura)/.exec(window.location.search);
+        var match = /[?&]weather=(snow|rain|sakura|clover|firefly|maple|ginkgo)/.exec(window.location.search);
         return match ? Math.max(0, WEATHER_CONFIG.order.indexOf(match[1])) : 0;
     }
     var particles = [];
@@ -190,6 +402,14 @@
                 particles.push(new Raindrop(canvas.width, canvas.height, true));
             } else if (weather === "sakura") {
                 particles.push(new Sakura(canvas.width, canvas.height));
+            } else if (weather === "clover") {
+                particles.push(new CloverLeaf(canvas.width, canvas.height));
+            } else if (weather === "firefly") {
+                particles.push(new Firefly(canvas.width, canvas.height));
+            } else if (weather === "maple") {
+                particles.push(new MapleLeaf(canvas.width, canvas.height));
+            } else if (weather === "ginkgo") {
+                particles.push(new GinkgoLeaf(canvas.width, canvas.height));
             }
         }
     }
