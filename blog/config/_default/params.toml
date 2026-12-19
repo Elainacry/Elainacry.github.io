@@ -6,7 +6,7 @@ favicon = "img/favicon-breeze.png"
     since = 2026
 
 [sidebar]
-    subtitle = "二进制安全学习笔记"
+    subtitle = "一个菜鸟PWNer"
     avatar = "img/avatar-breeze.png"
 
 [article]
