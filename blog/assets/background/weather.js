@@ -19,7 +19,7 @@
         fadeDurationMs: 1500,
         particleCount: {
             snow: 30,
-            rain: 150,
+            rain: 80,
             sakura: 50,
 
             firefly: 40,
