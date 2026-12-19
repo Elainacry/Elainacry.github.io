@@ -1,6 +1,6 @@
 baseURL = "https://elainacry.github.io/"
 locale = "zh-cn"
-title = "0xSec"
+title = "Breeze"
 theme = "hugo-theme-stack"
 defaultContentLanguage = "zh"
 # 中文内容需要开启，保证 .Summary / .WordCount 正常

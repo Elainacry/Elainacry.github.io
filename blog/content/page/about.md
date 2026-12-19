@@ -5,11 +5,11 @@ description: "一个二进制安全爱好者的自留地"
 date: 2026-12-15
 ---
 
-## 👋 你好，我是 0xSec
+## 👋 你好，我是 Breeze
 
 这里是我的 **二进制安全学习笔记**，主要记录 CTF / PWN 方向的踩坑与复现过程。
 
-- 🔧 常用工具：IDA Pro、pwndbg、pwntools、Ghidra
+- 🔧 常用工具：IDA Pro、pwndbg、pwntools
 - 🧠 正在学习：堆利用、House of 系列、内核 PWN
 - 📮 联系方式：your-email@example.com
 

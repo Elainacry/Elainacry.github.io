@@ -6,7 +6,6 @@ favicon = "img/favicon.png"
     since = 2026
 
 [sidebar]
-    emoji = "🫡"
     subtitle = "二进制安全学习笔记"
     avatar = "img/avatar.png"
 
