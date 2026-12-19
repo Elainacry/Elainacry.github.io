@@ -28,4 +28,5 @@
 {{/* 依赖库 */}}
 <script src="https://npm.elemecdn.com/nprogress@0.2.0/nprogress.js"></script>
 <script src='{{ "background/weather.js" | relURL }}' defer></script>
-<script src='{{ "js/custom.js" | relURL }}'></script>
+{{- $customJS := resources.Get "js/custom.js" | fingerprint "sha256" -}}
+<script src="{{ $customJS.RelPermalink }}"></script>
