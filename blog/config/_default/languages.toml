@@ -3,6 +3,3 @@
     title = "Breeze"
     weight = 1
     locale = "zh-CN"
-
-    [zh.params.sidebar]
-        subtitle = "二进制安全学习笔记"

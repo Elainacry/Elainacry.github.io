@@ -28,7 +28,7 @@
 .digital-clock-colon {
     color: var(--accent-color);
     font-weight: 400;
-    animation: clock-colon-blink 1s step-start infinite;
+
 }
 
 .digital-clock-second {
@@ -45,11 +45,6 @@
     color: var(--card-text-color-secondary);
 }
 
-@keyframes clock-colon-blink {
-    50% {
-        opacity: 0.15;
-    }
-}
 
 @media (max-width: 768px) {
     .digital-clock-time {

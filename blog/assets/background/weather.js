@@ -15,7 +15,7 @@
 
     var WEATHER_CONFIG = {
         order: ["snow", "rain", "sakura"],
-        switchIntervalMs: 30 * 1000,
+        switchIntervalMs: 60 * 1000,
         fadeDurationMs: 1500,
         particleCount: {
             snow: 120,
@@ -197,6 +197,15 @@
     /* ---------- 下雨时临时切换暗色模式（雨停/切走自动恢复，不改用户偏好） ---------- */
     var weatherForcedDark = false;
     var schemeBeforeWeather = null;
+    var schemeTransitionTimer = null;
+
+    function startSchemeTransition() {
+        document.documentElement.classList.add("scheme-transition");
+        window.clearTimeout(schemeTransitionTimer);
+        schemeTransitionTimer = window.setTimeout(function () {
+            document.documentElement.classList.remove("scheme-transition");
+        }, 850);
+    }
 
     function computedScheme() {
         var pref = localStorage.getItem("StackColorScheme");
@@ -213,12 +222,14 @@
             if (current !== "dark") {
                 schemeBeforeWeather = { pref: pref, scheme: current };
                 weatherForcedDark = true;
+                startSchemeTransition();
                 document.documentElement.dataset.scheme = "dark";
             }
         } else if (weatherForcedDark) {
             weatherForcedDark = false;
             var nowPref = localStorage.getItem("StackColorScheme") || "auto";
             if (schemeBeforeWeather && nowPref === schemeBeforeWeather.pref) {
+                startSchemeTransition();
                 document.documentElement.dataset.scheme = computedScheme();
             }
             schemeBeforeWeather = null;
