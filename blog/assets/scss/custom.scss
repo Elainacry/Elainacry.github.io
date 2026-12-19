@@ -104,10 +104,10 @@ html.scheme-transition *,
 html.scheme-transition *::before,
 html.scheme-transition *::after {
     transition:
-        background-color 0.8s ease,
-        color 0.8s ease,
-        border-color 0.8s ease,
-        box-shadow 0.8s ease !important;
+        background-color 0.4s ease,
+        color 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease !important;
 }
 
 /* ==================== 亮色模式：加深页面背景，增强卡片对比 ==================== */

@@ -466,6 +466,7 @@
 
     /* ---------- 下雨/萤火时切换暗色，其他天气自动切回亮色 ---------- */
     var weatherForcedScheme = null;
+    var weatherSchemeInitialized = false;
     var schemeTransitionTimer = null;
 
     function startSchemeTransition() {
@@ -473,11 +474,17 @@
         window.clearTimeout(schemeTransitionTimer);
         schemeTransitionTimer = window.setTimeout(function () {
             document.documentElement.classList.remove("scheme-transition");
-        }, 850);
+        }, 450);
     }
 
     function applyWeatherScheme(weather) {
         var target = weather === "rain" || weather === "firefly" ? "dark" : "light";
+        /* 首次加载不强制切换明暗，遵循用户当前偏好 */
+        if (!weatherSchemeInitialized) {
+            weatherSchemeInitialized = true;
+            weatherForcedScheme = document.documentElement.dataset.scheme || target;
+            return;
+        }
         if (weatherForcedScheme === target) return;
         weatherForcedScheme = target;
         startSchemeTransition();

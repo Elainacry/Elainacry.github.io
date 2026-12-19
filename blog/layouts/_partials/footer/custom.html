@@ -1,4 +1,4 @@
-{{/* 加载动画淡出（延迟 1.5 秒，保证动画完整展示） */}}
+{{/* 加载动画淡出（展示 0.7 秒 + 渐变 0.5 秒） */}}
 <script>
     (function () {
         function hideLoading() {
@@ -8,8 +8,8 @@
                 loading.style.opacity = "0";
                 setTimeout(function () {
                     loading.style.display = "none";
-                }, 1200);
-            }, 1500);
+                }, 500);
+            }, 700);
         }
 
         if (document.readyState === "complete" || document.readyState === "interactive") {
