@@ -1,0 +1,26 @@
+{{- $context := . -}}
+{{- $custom := $context.Params.customToc -}}
+
+{{- if $custom -}}
+    {{- /* 自定义目录（结构与文字来自文章 front matter 的 customToc） */ -}}
+    <ul>
+        {{- range $custom -}}
+            <li>
+                <a href="{{ .anchor }}">{{ .title }}</a>
+                {{- with .children -}}
+                    <ul>
+                        {{- range . -}}
+                            <li><a href="{{ .anchor }}">{{ .title }}</a></li>
+                        {{- end -}}
+                    </ul>
+                {{- end -}}
+            </li>
+        {{- end -}}
+    </ul>
+{{- else -}}
+    {{- /* 默认：使用 Hugo 自动生成的目录 */ -}}
+    {{- $toc := $context.TableOfContents -}}
+    {{- $toc = replace $toc "<nav id=\"TableOfContents\">" "" -}}
+    {{- $toc = replace $toc "</nav>" "" -}}
+    {{- $toc | safeHTML -}}
+{{- end -}}

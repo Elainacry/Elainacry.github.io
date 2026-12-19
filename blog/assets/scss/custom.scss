@@ -22,18 +22,6 @@
 /* ==================== 机械时钟（首页右栏） ==================== */
 @import "clock";
 
-/* ==================== 目录折叠展开 ==================== */
-#TableOfContents > ul ul,
-#TableOfContents > ul ol,
-#TableOfContents > ol ul,
-#TableOfContents > ol ol {
-    display: none;
-}
-
-#TableOfContents > ul .open,
-#TableOfContents > ol .open {
-    display: block;
-}
 
 /* ==================== 返回顶部 ==================== */
 #backTopBtn {
