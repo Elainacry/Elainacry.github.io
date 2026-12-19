@@ -1,4 +1,4 @@
-{{/* 幽灵加载动画淡出 */}}
+{{/* 加载动画淡出（延迟 1.5 秒，保证动画完整展示） */}}
 <script>
     (function () {
         function hideLoading() {
@@ -8,8 +8,8 @@
                 loading.style.opacity = "0";
                 setTimeout(function () {
                     loading.style.display = "none";
-                }, 500);
-            }, 500);
+                }, 1200);
+            }, 1500);
         }
 
         if (document.readyState === "complete" || document.readyState === "interactive") {
